@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="OTIUM Profile Icon — Polarity Split">
+  <title>OTIUM — The Polarity Split</title>
+  <defs>
+    <clipPath id="halfPaper"><polygon points="0,0 1080,0 0,1080"/></clipPath>
+    <clipPath id="halfInk"><polygon points="1080,0 1080,1080 0,1080"/></clipPath>
+  </defs>
+  <polygon points="0,0 1080,0 0,1080" fill="#F2F1EE"/>
+  <polygon points="1080,0 1080,1080 0,1080" fill="#0A0A0A"/>
+  <path fill="#0A0A0A" d="M790.45 431.75 A294 294 0 1 1 648.25 289.55 L595.69 402.26 A169.64 169.64 0 1 0 677.74 484.31 Z" clip-path="url(#halfPaper)"/>
+  <path fill="#F2F1EE" d="M790.45 431.75 A294 294 0 1 1 648.25 289.55 L595.69 402.26 A169.64 169.64 0 1 0 677.74 484.31 Z" clip-path="url(#halfInk)"/>
+  <path fill="#C4512F" d="M736.51 259.23 A294 294 0 0 1 815.02 377.85 L697.79 419.37 A169.64 169.64 0 0 0 652.49 350.92 Z"/>
+</svg>

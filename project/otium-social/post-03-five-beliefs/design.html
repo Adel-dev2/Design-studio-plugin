@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OTIUM — Post 03: Roman Antiquity x Vintage Tech</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root {
+  --bg: #F2F1EE;
+  --ink: #0A0A0A;
+  --graphite: #63635D;
+  --rule: #C9C8C4;
+  --accent: #C4512F;
+  --ink-muted: #A8A69F;
+  --radius: 0px;
+  --type-scale: 1;
+  --grain-opacity: 0.04;
+  --pad: 72px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: #1C1B19;
+  font-family: 'Newsreader', Georgia, serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 0;
+}
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  flex: none;
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+}
+.slide--paper { background-color: var(--bg); color: var(--ink); }
+.slide--ink { background-color: var(--ink); color: var(--bg); }
+.grain {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: var(--grain-opacity); z-index: 1;
+}
+.plate-frame {
+  position: absolute; inset: 24px;
+  border: 1px solid rgba(10,10,10,0.16);
+  pointer-events: none; z-index: 10;
+}
+.slide--ink .plate-frame { border-color: rgba(242,241,238,0.18); }
+
+.top-bar {
+  position: relative; z-index: 12;
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+}
+.bottom-bar {
+  position: relative; z-index: 12; margin-top: auto;
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+}
+.mono-index, .mono-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px; font-weight: 400; letter-spacing: 0.14em;
+  text-transform: uppercase; font-variant-numeric: tabular-nums lining-nums; line-height: 1;
+}
+.slide--paper .mono-index, .slide--paper .mono-tag { color: var(--graphite); }
+.slide--ink .mono-index, .slide--ink .mono-tag { color: var(--ink-muted); }
+
+.display {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400; font-size: calc(88px * var(--type-scale));
+  line-height: 1.02; letter-spacing: -0.032em;
+  text-wrap: balance; font-variant-numeric: lining-nums tabular-nums;
+}
+.display--xl { font-size: calc(108px * var(--type-scale)); line-height: 0.96; letter-spacing: -0.038em; }
+.display--lg { font-size: calc(82px * var(--type-scale)); line-height: 1.03; letter-spacing: -0.03em; }
+.display--md { font-size: calc(70px * var(--type-scale)); line-height: 1.07; letter-spacing: -0.026em; }
+.display--sm { font-size: calc(60px * var(--type-scale)); line-height: 1.1; letter-spacing: -0.022em; }
+.italic { font-style: italic; }
+.accent { color: var(--accent); }
+.muted-paper { color: var(--graphite); }
+.muted-ink { color: var(--ink-muted); }
+.body-copy {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400; font-size: calc(34px * var(--type-scale));
+  line-height: 1.44; text-wrap: pretty;
+}
+.body-copy--lg { font-size: calc(38px * var(--type-scale)); line-height: 1.4; }
+.body-copy--sm { font-size: calc(30px * var(--type-scale)); line-height: 1.42; }
+.caption {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic; font-size: calc(26px * var(--type-scale)); line-height: 1.35;
+}
+.slide--paper .caption { color: var(--graphite); }
+.slide--ink .caption { color: var(--ink-muted); }
+
+.brand-logo { display: block; flex: none; }
+.broken-rule { display: block; width: 100%; height: 22px; flex: none; }
+.calibration-edge { display: block; width: 100%; height: 28px; flex: none; }
+
+/* Oculus */
+.oculus-box { position: absolute; z-index: 4; pointer-events: none; }
+.oculus-window { position: absolute; border-radius: 50%; overflow: hidden; background: var(--ink); }
+.oculus-window img { position: absolute; display: block; mix-blend-mode: lighten; }
+.oculus-ring { position: relative; display: block; z-index: 3; }
+
+/* Column of Hours — authentic plate-column-top.png (439x641, shaft center 51.1%, shaft width 53.1%) */
+.column-of-hours { position: absolute; z-index: 4; pointer-events: none; }
+.col-scale { position: absolute; left: -40px; bottom: 16px; display: block; }
+.col-capital {
+  position: absolute; top: 8px; left: 36px; width: 340px; height: 496px; display: block;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,1) 58%, transparent 88%);
+  mask-image: linear-gradient(to bottom, rgba(10,10,10,1) 0%, rgba(10,10,10,1) 58%, transparent 88%);
+}
+.col-shaft { position: absolute; bottom: 0; left: 0; width: 420px; display: block; }
+.col-callouts { position: absolute; left: -178px; top: 150px; z-index: 6; }
+.col-tag-1 { position: absolute; left: -322px; top: 184px; font-size: 20px; white-space: nowrap; }
+.col-tag-2 { position: absolute; left: -322px; top: 368px; font-size: 20px; white-space: nowrap; color: var(--ink-muted); }
+
+/* Concept 01 — Optical fluted-glass refraction overlay */
+.fluted-glass-overlay {
+  position: absolute; pointer-events: none; z-index: 5;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(242,241,238,0) 0px,
+    rgba(242,241,238,0) 9px,
+    rgba(242,241,238,0.42) 10px,
+    rgba(10,10,10,0.09) 12px,
+    rgba(242,241,238,0) 13px
+  );
+}
+.fluted-glass-overlay--ink {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(10,10,10,0) 0px,
+    rgba(10,10,10,0) 10px,
+    rgba(10,10,10,0.48) 11px,
+    rgba(242,241,238,0.1) 13px,
+    rgba(10,10,10,0) 14px
+  );
+}
+.strip-window {
+  overflow: hidden; position: relative;
+  border-top: 1.5px solid rgba(10,10,10,0.16);
+  border-bottom: 1.5px solid rgba(10,10,10,0.16);
+}
+.strip-window img { position: absolute; display: block; }
+</style>
+</head>
+<body>
+<section class="slide slide--paper">
+  <svg class="grain" aria-hidden="true">
+  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#g)"/>
+</svg>
+  <div class="plate-frame"></div>
+  <div class="top-bar">
+    <svg class="brand-logo" width="102" height="28" viewBox="0 0 364 100" aria-label="OTIUM">
+  <path fill="#0A0A0A" d="M69.81 39.63 A34 34 0 1 1 53.37 23.19 L48.20 34.28 A21.76 21.76 0 1 0 58.72 44.80 Z"/>
+  <path fill="#C4512F" d="M63.44 19.51 A34 34 0 0 1 72.52 33.23 L60.98 37.32 A21.76 21.76 0 0 0 55.17 28.54 Z"/>
+  <g fill="none" stroke="#0A0A0A" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M96 25.25 H150 M123 25.25 V88"/>
+    <path d="M171 20 V88"/>
+    <path d="M198 20 V60 C198 77 209 87.25 225 87.25 C241 87.25 252 77 252 60 V20"/>
+    <path d="M280 88 V25.5 L314 72 L348 25.5 V88"/>
+  </g>
+</svg>
+    <span class="mono-index">01 / 06</span>
+  </div>
+  <div style="position:relative;z-index:9;margin-top:46px;max-width:880px;display:flex;flex-direction:column;gap:14px;">
+    <h1 class="display display--lg">Five things we <span class="italic accent">believe</span><br>about AI.</h1>
+  </div>
+  <!-- Layer 1 (Back, z-index 3): Main Afternoon O-ring emerging from left & bottom borders -->
+  <svg data-bleed width="1360" height="1360" viewBox="0 0 560 560" style="position:absolute;left:-192px;top:227px;z-index:3;pointer-events:none;" aria-hidden="true">
+    <path fill="#C4512F" d="M446.14 216.4 A212 212 0 1 1 343.6 113.86 L305.7 195.14 A122.32 122.32 0 1 0 364.86 254.3 Z"/>
+  </svg>
+  <!-- Layer 2 (Middle, z-index 5): Original OTIUM woodcut Corinthian capital anchored bottom-left -->
+  <img data-bleed src="../assets/plate-capital-cutout.png" alt="Original OTIUM woodcut Corinthian capital emerging from the bottom-left inside the Afternoon ring" style="position:absolute;left:-40px;top:570px;width:915px;height:932px;z-index:5;pointer-events:none;">
+  <!-- Layer 3 (Front, z-index 7): Disconnected Afternoon wedge overlapping ABOVE the top-right corner of the pillar -->
+  <svg data-bleed width="1360" height="1360" viewBox="0 0 560 560" style="position:absolute;left:-192px;top:227px;z-index:7;pointer-events:none;" aria-hidden="true">
+    <path fill="#C4512F" d="M407.24 92 A212 212 0 0 1 463.85 177.54 L379.32 207.48 A122.32 122.32 0 0 0 346.65 158.12 Z"/>
+  </svg>
+</section>
+
+<section class="slide slide--paper">
+  <svg class="grain" aria-hidden="true">
+  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#g)"/>
+</svg>
+  <!-- Swiss terracotta architectural drafting grid (visible cleanly through the machined steel gear holes) -->
+  <div style="position:absolute;inset:24px;background-image:linear-gradient(to right,rgba(196,81,47,0.14) 1px,transparent 1px),linear-gradient(to bottom,rgba(196,81,47,0.14) 1px,transparent 1px);background-size:64px 64px;z-index:1;pointer-events:none;"></div>
+  <div class="plate-frame"></div>
+  <div class="top-bar">
+    <svg class="brand-logo" width="102" height="28" viewBox="0 0 364 100" aria-label="OTIUM">
+  <path fill="#0A0A0A" d="M69.81 39.63 A34 34 0 1 1 53.37 23.19 L48.20 34.28 A21.76 21.76 0 1 0 58.72 44.80 Z"/>
+  <path fill="#C4512F" d="M63.44 19.51 A34 34 0 0 1 72.52 33.23 L60.98 37.32 A21.76 21.76 0 0 0 55.17 28.54 Z"/>
+  <g fill="none" stroke="#0A0A0A" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M96 25.25 H150 M123 25.25 V88"/>
+    <path d="M171 20 V88"/>
+    <path d="M198 20 V60 C198 77 209 87.25 225 87.25 C241 87.25 252 77 252 60 V20"/>
+    <path d="M280 88 V25.5 L314 72 L348 25.5 V88"/>
+  </g>
+</svg>
+    <span class="mono-index">02 / 06</span>
+  </div>
+  <div style="position:relative;z-index:8;margin-top:46px;max-width:860px;display:flex;flex-direction:column;gap:14px;">
+    <span class="caption accent" style="font-size:52px;line-height:1;">01.</span>
+    <h2 class="display display--md">It should <span class="italic accent">fit your workflow</span>&mdash;not force your team to rebuild everything from scratch.</h2>
+  </div>
+  <!-- Pixel-exact horological pitch circles & mechanical axis network aligned to all 4 gears -->
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0;z-index:3;pointer-events:none;" aria-hidden="true">
+    <!-- Existing workflow pitch circles (Ink dashed) -->
+    <circle cx="275.3" cy="798.8" r="154" fill="none" stroke="#0A0A0A" stroke-width="1.2" stroke-dasharray="5 6" opacity="0.24"/>
+    <circle cx="697.8" cy="824.2" r="268" fill="none" stroke="#0A0A0A" stroke-width="1.2" stroke-dasharray="5 6" opacity="0.24"/>
+    <circle cx="426.2" cy="646.8" r="60" fill="none" stroke="#0A0A0A" stroke-width="1" stroke-dasharray="4 5" opacity="0.22"/>
+    <!-- Mechanical drive axis lines linking Gear 0 -> OTIUM Gear 2 -> Gear 3 -->
+    <line x1="275.3" y1="798.8" x2="385.9" y2="1036.5" stroke="#C4512F" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.7"/>
+    <line x1="385.9" y1="1036.5" x2="697.8" y2="824.2" stroke="#C4512F" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.7"/>
+    <!-- OTIUM Afternoon bridging gear outer engagement halo -->
+    <circle cx="385.9" cy="1036.5" r="134" fill="none" stroke="#C4512F" stroke-width="1.6" stroke-dasharray="7 5" opacity="0.72"/>
+    <!-- Horizontal architectural datum hairline locking onto the bridging gear -->
+    <line x1="72" y1="1036.5" x2="252" y2="1036.5" stroke="#C4512F" stroke-width="1.4" opacity="0.62"/>
+    <circle cx="72" cy="1036.5" r="4.5" fill="#C4512F"/>
+  </svg>
+  <!-- Four precision machined clockwork gears (1700x1200 -> 900x635.3): 3 archival Ink steel + 1 anodized Afternoon OTIUM bridging gear -->
+  <img src="../assets/plate-gears-otium.png" alt="Precision machined interlocking clockwork gears with one anodized Afternoon gear seamlessly meshing into existing steel gears" style="position:absolute;left:90px;bottom:178px;width:900px;height:635.3px;z-index:5;pointer-events:none;filter:drop-shadow(0 18px 26px rgba(10,10,10,0.16));">
+  <div class="bottom-bar" style="flex-direction:column;align-items:stretch;gap:14px;padding-bottom:6px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="mono-tag">01 // WORKFLOW</span>
+      <span class="caption">Drops into the machinery you already run.</span>
+    </div>
+    <svg class="calibration-edge" width="936" height="28" viewBox="0 0 936 28" aria-hidden="true">
+  <line x1="4" y1="9" x2="4" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="20" y1="17" x2="20" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="36" y1="17" x2="36" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="52" y1="17" x2="52" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="68" y1="17" x2="68" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="84" y1="9" x2="84" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="100" y1="17" x2="100" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="116" y1="17" x2="116" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="132" y1="17" x2="132" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="148" y1="17" x2="148" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="164" y1="9" x2="164" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="180" y1="17" x2="180" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="196" y1="17" x2="196" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <rect x="210.25" y="0" width="3.5" height="28" fill="#C4512F"/>
+  <line x1="228" y1="17" x2="228" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="244" y1="9" x2="244" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="260" y1="17" x2="260" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="276" y1="17" x2="276" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="292" y1="17" x2="292" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="308" y1="17" x2="308" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="324" y1="9" x2="324" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="340" y1="17" x2="340" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="356" y1="17" x2="356" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="372" y1="17" x2="372" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="388" y1="17" x2="388" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="404" y1="9" x2="404" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="420" y1="17" x2="420" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="436" y1="17" x2="436" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="452" y1="17" x2="452" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="468" y1="17" x2="468" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="484" y1="9" x2="484" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="500" y1="17" x2="500" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="516" y1="17" x2="516" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="532" y1="17" x2="532" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="548" y1="17" x2="548" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="564" y1="9" x2="564" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="580" y1="17" x2="580" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="596" y1="17" x2="596" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="612" y1="17" x2="612" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="628" y1="17" x2="628" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="644" y1="9" x2="644" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="660" y1="17" x2="660" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="676" y1="17" x2="676" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="692" y1="17" x2="692" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="708" y1="17" x2="708" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="724" y1="9" x2="724" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="740" y1="17" x2="740" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="756" y1="17" x2="756" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="772" y1="17" x2="772" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="788" y1="17" x2="788" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="804" y1="9" x2="804" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="820" y1="17" x2="820" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="836" y1="17" x2="836" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="852" y1="17" x2="852" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="868" y1="17" x2="868" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="884" y1="9" x2="884" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="900" y1="17" x2="900" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="916" y1="17" x2="916" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="932" y1="17" x2="932" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+</svg>
+  </div>
+</section>
+
+<section class="slide slide--ink">
+  <!-- Full-bleed high-speed atmospheric film background adapted strictly to OTIUM palette -->
+  <img data-bleed src="../assets/plate-jet-otium.png" alt="Supersonic jet climbing diagonally through Ink, Paper, and Afternoon atmospheric contrails" style="position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover;object-position:center 55%;z-index:1;pointer-events:none;">
+  <!-- Subtle dark vignette at very top-right only to guarantee 15:1+ contrast for typography -->
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 78% 22%,rgba(10,10,10,0.55) 0%,rgba(10,10,10,0) 62%),linear-gradient(to top,rgba(10,10,10,0.72) 0%,rgba(10,10,10,0) 24%);z-index:2;pointer-events:none;"></div>
+  <div class="plate-frame"></div>
+  <div class="top-bar">
+    <svg class="brand-logo" width="102" height="28" viewBox="0 0 364 100" aria-label="OTIUM">
+  <path fill="#F2F1EE" d="M69.81 39.63 A34 34 0 1 1 53.37 23.19 L48.20 34.28 A21.76 21.76 0 1 0 58.72 44.80 Z"/>
+  <path fill="#C4512F" d="M63.44 19.51 A34 34 0 0 1 72.52 33.23 L60.98 37.32 A21.76 21.76 0 0 0 55.17 28.54 Z"/>
+  <g fill="none" stroke="#F2F1EE" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M96 25.25 H150 M123 25.25 V88"/>
+    <path d="M171 20 V88"/>
+    <path d="M198 20 V60 C198 77 209 87.25 225 87.25 C241 87.25 252 77 252 60 V20"/>
+    <path d="M280 88 V25.5 L314 72 L348 25.5 V88"/>
+  </g>
+</svg>
+    <span class="mono-index">03 / 06</span>
+  </div>
+  <!-- Right-aligned editorial lockup floating in the clean deep-Ink stratosphere for kinetic altitude tension -->
+  <div style="position:relative;z-index:8;margin-top:64px;margin-left:auto;max-width:740px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:16px;">
+    <span class="caption accent" style="font-size:52px;line-height:1;">02.</span>
+    <h2 class="display display--md">It should <span class="italic">elevate your people,</span> not bury them under five more tools to manage.</h2>
+  </div>
+  <div class="bottom-bar" style="flex-direction:column;align-items:stretch;gap:14px;padding-bottom:6px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="mono-tag" style="color:#F2F1EE;">02 // ELEVATION</span>
+      <span class="caption" style="color:#F2F1EE;">Built for altitude, not drag.</span>
+    </div>
+    <svg class="calibration-edge" width="936" height="28" viewBox="0 0 936 28" aria-hidden="true">
+  <line x1="4" y1="9" x2="4" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="20" y1="17" x2="20" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="36" y1="17" x2="36" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="52" y1="17" x2="52" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="68" y1="17" x2="68" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="84" y1="9" x2="84" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="100" y1="17" x2="100" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="116" y1="17" x2="116" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="132" y1="17" x2="132" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="148" y1="17" x2="148" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="164" y1="9" x2="164" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="180" y1="17" x2="180" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="196" y1="17" x2="196" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="212" y1="17" x2="212" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="228" y1="17" x2="228" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="244" y1="9" x2="244" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="260" y1="17" x2="260" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="276" y1="17" x2="276" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="292" y1="17" x2="292" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="308" y1="17" x2="308" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="324" y1="9" x2="324" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="340" y1="17" x2="340" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="356" y1="17" x2="356" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="372" y1="17" x2="372" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="388" y1="17" x2="388" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="404" y1="9" x2="404" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <rect x="418.25" y="0" width="3.5" height="28" fill="#C4512F"/>
+  <line x1="436" y1="17" x2="436" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="452" y1="17" x2="452" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="468" y1="17" x2="468" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="484" y1="9" x2="484" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="500" y1="17" x2="500" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="516" y1="17" x2="516" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="532" y1="17" x2="532" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="548" y1="17" x2="548" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="564" y1="9" x2="564" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="580" y1="17" x2="580" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="596" y1="17" x2="596" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="612" y1="17" x2="612" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="628" y1="17" x2="628" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="644" y1="9" x2="644" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="660" y1="17" x2="660" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="676" y1="17" x2="676" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="692" y1="17" x2="692" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="708" y1="17" x2="708" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="724" y1="9" x2="724" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="740" y1="17" x2="740" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="756" y1="17" x2="756" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="772" y1="17" x2="772" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="788" y1="17" x2="788" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="804" y1="9" x2="804" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="820" y1="17" x2="820" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="836" y1="17" x2="836" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="852" y1="17" x2="852" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="868" y1="17" x2="868" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="884" y1="9" x2="884" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="900" y1="17" x2="900" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="916" y1="17" x2="916" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="932" y1="17" x2="932" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+</svg>
+  </div>
+</section>
+
+<section class="slide slide--paper">
+  <!-- Full-bleed seamless textured Paper lime-plaster wall with solitary dark architectural steel switch & Afternoon toggle lever -->
+  <img data-bleed src="../assets/plate-switch-otium.png" alt="Solitary heavy cast-steel vintage wall toggle switch with an Afternoon terracotta lever on a bare plaster wall" style="position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover;z-index:1;pointer-events:none;">
+  <!-- Whisper-quiet IEC binary architectural index (I in Afternoon above, O in Graphite below) aligned cleanly to switch center -->
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0;z-index:4;pointer-events:none;" aria-hidden="true">
+    <line x1="538" y1="504" x2="538" y2="536" stroke="#C4512F" stroke-width="3"/>
+    <circle cx="538" cy="1082" r="11" fill="none" stroke="#63635D" stroke-width="2" opacity="0.72"/>
+  </svg>
+  <div class="plate-frame"></div>
+  <div class="top-bar">
+    <svg class="brand-logo" width="102" height="28" viewBox="0 0 364 100" aria-label="OTIUM">
+  <path fill="#0A0A0A" d="M69.81 39.63 A34 34 0 1 1 53.37 23.19 L48.20 34.28 A21.76 21.76 0 1 0 58.72 44.80 Z"/>
+  <path fill="#C4512F" d="M63.44 19.51 A34 34 0 0 1 72.52 33.23 L60.98 37.32 A21.76 21.76 0 0 0 55.17 28.54 Z"/>
+  <g fill="none" stroke="#0A0A0A" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M96 25.25 H150 M123 25.25 V88"/>
+    <path d="M171 20 V88"/>
+    <path d="M198 20 V60 C198 77 209 87.25 225 87.25 C241 87.25 252 77 252 60 V20"/>
+    <path d="M280 88 V25.5 L314 72 L348 25.5 V88"/>
+  </g>
+</svg>
+    <span class="mono-index">04 / 06</span>
+  </div>
+  <div style="position:relative;z-index:8;margin-top:46px;max-width:860px;display:flex;flex-direction:column;gap:14px;">
+    <span class="caption accent" style="font-size:52px;line-height:1;">03.</span>
+    <h2 class="display display--md">If a simpler solution works better than AI, <span class="italic accent">we will tell you.</span></h2>
+  </div>
+  <div class="bottom-bar" style="flex-direction:column;align-items:stretch;gap:14px;padding-bottom:6px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="mono-tag">03 // SUBTRACTION</span>
+      <span class="caption">Sometimes a switch beats a model.</span>
+    </div>
+    <svg class="calibration-edge" width="936" height="28" viewBox="0 0 936 28" aria-hidden="true">
+  <line x1="4" y1="9" x2="4" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="20" y1="17" x2="20" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="36" y1="17" x2="36" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="52" y1="17" x2="52" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="68" y1="17" x2="68" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="84" y1="9" x2="84" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="100" y1="17" x2="100" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="116" y1="17" x2="116" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="132" y1="17" x2="132" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="148" y1="17" x2="148" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="164" y1="9" x2="164" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="180" y1="17" x2="180" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="196" y1="17" x2="196" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="212" y1="17" x2="212" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="228" y1="17" x2="228" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="244" y1="9" x2="244" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="260" y1="17" x2="260" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="276" y1="17" x2="276" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="292" y1="17" x2="292" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="308" y1="17" x2="308" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="324" y1="9" x2="324" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="340" y1="17" x2="340" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="356" y1="17" x2="356" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="372" y1="17" x2="372" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="388" y1="17" x2="388" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="404" y1="9" x2="404" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="420" y1="17" x2="420" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="436" y1="17" x2="436" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="452" y1="17" x2="452" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="468" y1="17" x2="468" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="484" y1="9" x2="484" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="500" y1="17" x2="500" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="516" y1="17" x2="516" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="532" y1="17" x2="532" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="548" y1="17" x2="548" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="564" y1="9" x2="564" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="580" y1="17" x2="580" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <rect x="594.25" y="0" width="3.5" height="28" fill="#C4512F"/>
+  <line x1="612" y1="17" x2="612" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="628" y1="17" x2="628" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="644" y1="9" x2="644" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="660" y1="17" x2="660" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="676" y1="17" x2="676" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="692" y1="17" x2="692" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="708" y1="17" x2="708" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="724" y1="9" x2="724" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="740" y1="17" x2="740" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="756" y1="17" x2="756" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="772" y1="17" x2="772" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="788" y1="17" x2="788" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="804" y1="9" x2="804" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="820" y1="17" x2="820" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="836" y1="17" x2="836" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="852" y1="17" x2="852" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="868" y1="17" x2="868" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="884" y1="9" x2="884" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="900" y1="17" x2="900" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="916" y1="17" x2="916" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="932" y1="17" x2="932" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+</svg>
+  </div>
+</section>
+
+<section class="slide slide--paper">
+  <svg class="grain" aria-hidden="true">
+  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#g)"/>
+</svg>
+  <!-- Lower half deep Ink vault horizon textured with coarse risograph halftone dots (Cosmos retro_5 inspired) -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:600px;background-color:#0A0A0A;background-image:radial-gradient(rgba(242,241,238,0.14) 1.5px,transparent 1.5px);background-size:12px 12px;border-top:2px solid #C4512F;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) var(--pad);">
+    <div class="bottom-bar" style="flex-direction:column;align-items:stretch;gap:14px;padding-bottom:6px;margin-top:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="mono-tag" style="color:#A8A69F;">04 // SOVEREIGNTY</span>
+        <span class="caption" style="color:#A8A69F;">Locked under your own key.</span>
+      </div>
+      <svg class="calibration-edge" width="936" height="28" viewBox="0 0 936 28" aria-hidden="true">
+  <line x1="4" y1="9" x2="4" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="20" y1="17" x2="20" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="36" y1="17" x2="36" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="52" y1="17" x2="52" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="68" y1="17" x2="68" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="84" y1="9" x2="84" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="100" y1="17" x2="100" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="116" y1="17" x2="116" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="132" y1="17" x2="132" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="148" y1="17" x2="148" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="164" y1="9" x2="164" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="180" y1="17" x2="180" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="196" y1="17" x2="196" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="212" y1="17" x2="212" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="228" y1="17" x2="228" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="244" y1="9" x2="244" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="260" y1="17" x2="260" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="276" y1="17" x2="276" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="292" y1="17" x2="292" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="308" y1="17" x2="308" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="324" y1="9" x2="324" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="340" y1="17" x2="340" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="356" y1="17" x2="356" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="372" y1="17" x2="372" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="388" y1="17" x2="388" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="404" y1="9" x2="404" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="420" y1="17" x2="420" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="436" y1="17" x2="436" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="452" y1="17" x2="452" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="468" y1="17" x2="468" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="484" y1="9" x2="484" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="500" y1="17" x2="500" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="516" y1="17" x2="516" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="532" y1="17" x2="532" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="548" y1="17" x2="548" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="564" y1="9" x2="564" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="580" y1="17" x2="580" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="596" y1="17" x2="596" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="612" y1="17" x2="612" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="628" y1="17" x2="628" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="644" y1="9" x2="644" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="660" y1="17" x2="660" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="676" y1="17" x2="676" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="692" y1="17" x2="692" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="708" y1="17" x2="708" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="724" y1="9" x2="724" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="740" y1="17" x2="740" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="756" y1="17" x2="756" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <rect x="770.25" y="0" width="3.5" height="28" fill="#C4512F"/>
+  <line x1="788" y1="17" x2="788" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="804" y1="9" x2="804" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="820" y1="17" x2="820" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="836" y1="17" x2="836" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="852" y1="17" x2="852" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="868" y1="17" x2="868" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="884" y1="9" x2="884" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="900" y1="17" x2="900" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="916" y1="17" x2="916" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="932" y1="17" x2="932" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+</svg>
+    </div>
+  </div>
+  <div class="plate-frame"></div>
+  <div class="top-bar">
+    <svg class="brand-logo" width="102" height="28" viewBox="0 0 364 100" aria-label="OTIUM">
+  <path fill="#0A0A0A" d="M69.81 39.63 A34 34 0 1 1 53.37 23.19 L48.20 34.28 A21.76 21.76 0 1 0 58.72 44.80 Z"/>
+  <path fill="#C4512F" d="M63.44 19.51 A34 34 0 0 1 72.52 33.23 L60.98 37.32 A21.76 21.76 0 0 0 55.17 28.54 Z"/>
+  <g fill="none" stroke="#0A0A0A" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M96 25.25 H150 M123 25.25 V88"/>
+    <path d="M171 20 V88"/>
+    <path d="M198 20 V60 C198 77 209 87.25 225 87.25 C241 87.25 252 77 252 60 V20"/>
+    <path d="M280 88 V25.5 L314 72 L348 25.5 V88"/>
+  </g>
+</svg>
+    <span class="mono-index">05 / 06</span>
+  </div>
+  <div style="position:relative;z-index:8;margin-top:44px;max-width:860px;display:flex;flex-direction:column;gap:14px;">
+    <span class="caption accent" style="font-size:52px;line-height:1;">04.</span>
+    <h2 class="display display--md">Your company data <span class="italic accent">stays yours</span>&mdash;private, secure, and under your control.</h2>
+  </div>
+  <!-- Monumental vintage monochrome chrome padlock (650x656) straddling the Paper/Ink horizon with live O-T-I-U-M Afternoon dials! -->
+  <div style="position:absolute;left:50%;transform:translateX(-50%);bottom:164px;width:650px;height:656px;z-index:5;">
+    <div class="lock-drums" style="position:absolute;left:204px;top:312px;width:295px;height:300px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#0A0A0A;padding:0 2px;z-index:2;border-radius:4px;overflow:visible;">
+    <div style="position:relative;height:100%;background:linear-gradient(to bottom,#4A1B0E 0%,#9A391E 16%,#C4512F 38%,#D45D3A 50%,#C4512F 64%,#7C2C16 86%,#381208 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 22px;box-shadow:inset 2px 0 3px rgba(242,241,238,0.22),inset -2px 0 4px rgba(10,10,10,0.45);">
+      
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">N</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:46px;line-height:1;color:#F2F1EE;text-shadow:0 2px 4px rgba(10,10,10,0.45);">O</span>
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">P</span>
+    </div><div style="position:relative;height:100%;background:linear-gradient(to bottom,#4A1B0E 0%,#9A391E 16%,#C4512F 38%,#D45D3A 50%,#C4512F 64%,#7C2C16 86%,#381208 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 22px;box-shadow:inset 2px 0 3px rgba(242,241,238,0.22),inset -2px 0 4px rgba(10,10,10,0.45);">
+      
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">S</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:46px;line-height:1;color:#F2F1EE;text-shadow:0 2px 4px rgba(10,10,10,0.45);">T</span>
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">U</span>
+    </div><div style="position:relative;height:100%;background:linear-gradient(to bottom,#4A1B0E 0%,#9A391E 16%,#C4512F 38%,#D45D3A 50%,#C4512F 64%,#7C2C16 86%,#381208 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 22px;box-shadow:inset 2px 0 3px rgba(242,241,238,0.22),inset -2px 0 4px rgba(10,10,10,0.45);">
+      
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">H</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:46px;line-height:1;color:#F2F1EE;text-shadow:0 2px 4px rgba(10,10,10,0.45);">I</span>
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">J</span>
+    </div><div style="position:relative;height:100%;background:linear-gradient(to bottom,#4A1B0E 0%,#9A391E 16%,#C4512F 38%,#D45D3A 50%,#C4512F 64%,#7C2C16 86%,#381208 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 22px;box-shadow:inset 2px 0 3px rgba(242,241,238,0.22),inset -2px 0 4px rgba(10,10,10,0.45);">
+      
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">T</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:46px;line-height:1;color:#F2F1EE;text-shadow:0 2px 4px rgba(10,10,10,0.45);">U</span>
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">V</span>
+    </div><div style="position:relative;height:100%;background:linear-gradient(to bottom,#4A1B0E 0%,#9A391E 16%,#C4512F 38%,#D45D3A 50%,#C4512F 64%,#7C2C16 86%,#381208 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 22px;box-shadow:inset 2px 0 3px rgba(242,241,238,0.22),inset -2px 0 4px rgba(10,10,10,0.45);">
+      <div style="position:absolute;top:-36px;left:0;right:0;height:38px;background:linear-gradient(to right,#8C331A,#C4512F 45%,#9E3B1E);border-radius:4px 4px 0 0;"></div>
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">L</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:46px;line-height:1;color:#F2F1EE;text-shadow:0 2px 4px rgba(10,10,10,0.45);">M</span>
+      <span data-micro style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:rgba(242,241,238,0.45);transform:scaleY(0.72);">N</span>
+    </div>
+  </div>
+    <img src="../assets/plate-padlock-otium.png" alt="Vintage chrome steel combination padlock locked on OTIUM" style="position:relative;z-index:4;width:650px;height:656px;display:block;pointer-events:none;">
+  </div>
+</section>
+
+<section class="slide slide--ink">
+  <!-- Full-bleed Pantheon coffered dome re-graded to Velvet Ink, archival stone & subtle Afternoon coffer sunlight -->
+  <img data-bleed src="../assets/plate-pantheon-otium.png" alt="Roman Pantheon coffered stone dome looking up into a radiant circular oculus casting an Afternoon light beam" style="position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover;z-index:1;pointer-events:none;">
+  <!-- Subtle architectural meridian hairlines converging on the Pantheon Oculus (540, 770.5) -->
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350" style="position:absolute;inset:0;z-index:3;pointer-events:none;" aria-hidden="true">
+    <circle cx="540" cy="770.5" r="196" fill="none" stroke="#F2F1EE" stroke-width="1" stroke-dasharray="4 7" opacity="0.32"/>
+    <line x1="540" y1="430" x2="540" y2="635" stroke="#F2F1EE" stroke-width="1" opacity="0.24"/>
+    <line x1="540" y1="905" x2="540" y2="1150" stroke="#F2F1EE" stroke-width="1" opacity="0.24"/>
+  </svg>
+  <!-- Official OTIUM Returned-Hour Ring locked concentrically around the glowing Roman Pantheon Oculus (center 540, 770.5; inner hole dia 144px) -->
+  <div style="position:absolute;left:391px;top:592px;width:330px;height:330px;z-index:5;pointer-events:none;filter:drop-shadow(0 10px 28px rgba(10,10,10,0.65));">
+    <svg width="330" height="330" viewBox="0 0 560 560" aria-hidden="true" >
+  <path fill="#F2F1EE" d="M446.14 216.4 A212 212 0 1 1 343.6 113.86 L305.7 195.14 A122.32 122.32 0 1 0 364.86 254.3 Z"/>
+  <path fill="#C4512F" d="M407.24 92 A212 212 0 0 1 463.85 177.54 L379.32 207.48 A122.32 122.32 0 0 0 346.65 158.12 Z"/>
+</svg>
+  </div>
+  <div class="plate-frame"></div>
+  <div class="top-bar">
+    <svg class="brand-logo" width="102" height="28" viewBox="0 0 364 100" aria-label="OTIUM">
+  <path fill="#F2F1EE" d="M69.81 39.63 A34 34 0 1 1 53.37 23.19 L48.20 34.28 A21.76 21.76 0 1 0 58.72 44.80 Z"/>
+  <path fill="#C4512F" d="M63.44 19.51 A34 34 0 0 1 72.52 33.23 L60.98 37.32 A21.76 21.76 0 0 0 55.17 28.54 Z"/>
+  <g fill="none" stroke="#F2F1EE" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M96 25.25 H150 M123 25.25 V88"/>
+    <path d="M171 20 V88"/>
+    <path d="M198 20 V60 C198 77 209 87.25 225 87.25 C241 87.25 252 77 252 60 V20"/>
+    <path d="M280 88 V25.5 L314 72 L348 25.5 V88"/>
+  </g>
+</svg>
+    <span class="mono-index">06 / 06</span>
+  </div>
+  <div style="position:relative;z-index:8;margin-top:46px;max-width:860px;display:flex;flex-direction:column;gap:14px;">
+    <span class="caption accent" style="font-size:52px;line-height:1;">05.</span>
+    <h2 class="display display--lg">The goal isn&rsquo;t more busyness. <span class="italic">It&rsquo;s better work.</span></h2>
+  </div>
+  <div class="bottom-bar" style="flex-direction:column;align-items:stretch;gap:14px;padding-bottom:6px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="mono-tag" style="color:#F2F1EE;">05 // CRAFT</span>
+      <span class="caption" style="color:#F2F1EE;">Time set free for what matters. &mdash; Otium</span>
+    </div>
+    <svg class="calibration-edge" width="936" height="28" viewBox="0 0 936 28" aria-hidden="true">
+  <line x1="4" y1="9" x2="4" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="20" y1="17" x2="20" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="36" y1="17" x2="36" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="52" y1="17" x2="52" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="68" y1="17" x2="68" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="84" y1="9" x2="84" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="100" y1="17" x2="100" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="116" y1="17" x2="116" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="132" y1="17" x2="132" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="148" y1="17" x2="148" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="164" y1="9" x2="164" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="180" y1="17" x2="180" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="196" y1="17" x2="196" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="212" y1="17" x2="212" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="228" y1="17" x2="228" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="244" y1="9" x2="244" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="260" y1="17" x2="260" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="276" y1="17" x2="276" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="292" y1="17" x2="292" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="308" y1="17" x2="308" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="324" y1="9" x2="324" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="340" y1="17" x2="340" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="356" y1="17" x2="356" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="372" y1="17" x2="372" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="388" y1="17" x2="388" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="404" y1="9" x2="404" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="420" y1="17" x2="420" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="436" y1="17" x2="436" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="452" y1="17" x2="452" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="468" y1="17" x2="468" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="484" y1="9" x2="484" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="500" y1="17" x2="500" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="516" y1="17" x2="516" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="532" y1="17" x2="532" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="548" y1="17" x2="548" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="564" y1="9" x2="564" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="580" y1="17" x2="580" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="596" y1="17" x2="596" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="612" y1="17" x2="612" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="628" y1="17" x2="628" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="644" y1="9" x2="644" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="660" y1="17" x2="660" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="676" y1="17" x2="676" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="692" y1="17" x2="692" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="708" y1="17" x2="708" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="724" y1="9" x2="724" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="740" y1="17" x2="740" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="756" y1="17" x2="756" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="772" y1="17" x2="772" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="788" y1="17" x2="788" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="804" y1="9" x2="804" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="820" y1="17" x2="820" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="836" y1="17" x2="836" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="852" y1="17" x2="852" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="868" y1="17" x2="868" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="884" y1="9" x2="884" y2="28" stroke="#A8A69F" stroke-width="1.6"/>
+  <line x1="900" y1="17" x2="900" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <line x1="916" y1="17" x2="916" y2="28" stroke="#A8A69F" stroke-width="1.2" opacity="0.8"/>
+  <rect x="930.25" y="0" width="3.5" height="28" fill="#C4512F"/>
+</svg>
+  </div>
+</section>
+
+<section class="slide slide--paper">
+  <svg class="grain" aria-hidden="true">
+  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#g)"/>
+</svg>
+  <div class="plate-frame"></div>
+  <div class="top-bar">
+    <svg class="brand-logo" width="102" height="28" viewBox="0 0 364 100" aria-label="OTIUM">
+  <path fill="#0A0A0A" d="M69.81 39.63 A34 34 0 1 1 53.37 23.19 L48.20 34.28 A21.76 21.76 0 1 0 58.72 44.80 Z"/>
+  <path fill="#C4512F" d="M63.44 19.51 A34 34 0 0 1 72.52 33.23 L60.98 37.32 A21.76 21.76 0 0 0 55.17 28.54 Z"/>
+  <g fill="none" stroke="#0A0A0A" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M96 25.25 H150 M123 25.25 V88"/>
+    <path d="M171 20 V88"/>
+    <path d="M198 20 V60 C198 77 209 87.25 225 87.25 C241 87.25 252 77 252 60 V20"/>
+    <path d="M280 88 V25.5 L314 72 L348 25.5 V88"/>
+  </g>
+</svg>
+    <span class="mono-index">SINGLE POST</span>
+  </div>
+  <div style="position:relative;z-index:8;margin-top:62px;display:flex;flex-direction:column;gap:28px;max-width:860px;">
+    <h2 class="display display--sm">Five things we believe about AI.</h2>
+    <svg class="broken-rule" width="936" height="22" viewBox="0 0 936 22" aria-hidden="true">
+  <line x1="0" y1="11" x2="620" y2="11" stroke="#B8B7B1" stroke-width="1.6"/>
+  <rect x="634.75" y="1" width="2.5" height="20" fill="#C4512F"/>
+  <line x1="652" y1="11" x2="936" y2="11" stroke="#B8B7B1" stroke-width="1.6"/>
+</svg>
+    <div style="display:flex;flex-direction:column;gap:28px;margin-top:8px;">
+      <div style="display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:baseline;"><span class="mono-tag">01</span><p class="body-copy body-copy--sm">Fit your workflow&mdash;never force a rebuild from scratch.</p></div>
+      <div style="display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:baseline;"><span class="mono-tag">02</span><p class="body-copy body-copy--sm">Elevate your people&mdash;never add five more tools.</p></div>
+      <div style="display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:baseline;"><span class="mono-tag">03</span><p class="body-copy body-copy--sm">If a simpler tool beats AI, we will tell you.</p></div>
+      <div style="display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:baseline;"><span class="mono-tag">04</span><p class="body-copy body-copy--sm">Your company data stays private and yours.</p></div>
+      <div style="display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:baseline;"><span class="mono-tag">05</span><p class="body-copy body-copy--sm">The goal isn&rsquo;t more busyness. <span class="italic">It&rsquo;s better work.</span></p></div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:8;margin-top:auto;display:flex;flex-direction:column;gap:26px;padding-bottom:8px;">
+    <div style="display:flex;align-items:center;gap:24px;width:100%;">
+      <div style="flex:1;height:1.5px;background:#C9C8C4;"></div>
+      <svg width="52" height="52" viewBox="0 0 560 560" aria-hidden="true" >
+  <path fill="#0A0A0A" d="M446.14 216.4 A212 212 0 1 1 343.6 113.86 L305.7 195.14 A122.32 122.32 0 1 0 364.86 254.3 Z"/>
+  <path fill="#C4512F" d="M407.24 92 A212 212 0 0 1 463.85 177.54 L379.32 207.48 A122.32 122.32 0 0 0 346.65 158.12 Z"/>
+</svg>
+      <div style="flex:1;height:1.5px;background:#C9C8C4;"></div>
+    </div>
+    <svg class="calibration-edge" width="936" height="28" viewBox="0 0 936 28" aria-hidden="true">
+  <line x1="4" y1="9" x2="4" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="20" y1="17" x2="20" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="36" y1="17" x2="36" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="52" y1="17" x2="52" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="68" y1="17" x2="68" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="84" y1="9" x2="84" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="100" y1="17" x2="100" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="116" y1="17" x2="116" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="132" y1="17" x2="132" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="148" y1="17" x2="148" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="164" y1="9" x2="164" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="180" y1="17" x2="180" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="196" y1="17" x2="196" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="212" y1="17" x2="212" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="228" y1="17" x2="228" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="244" y1="9" x2="244" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="260" y1="17" x2="260" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="276" y1="17" x2="276" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="292" y1="17" x2="292" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="308" y1="17" x2="308" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="324" y1="9" x2="324" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="340" y1="17" x2="340" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="356" y1="17" x2="356" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="372" y1="17" x2="372" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="388" y1="17" x2="388" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="404" y1="9" x2="404" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="420" y1="17" x2="420" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="436" y1="17" x2="436" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="452" y1="17" x2="452" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <rect x="466.25" y="0" width="3.5" height="28" fill="#C4512F"/>
+  <line x1="484" y1="9" x2="484" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="500" y1="17" x2="500" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="516" y1="17" x2="516" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="532" y1="17" x2="532" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="548" y1="17" x2="548" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="564" y1="9" x2="564" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="580" y1="17" x2="580" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="596" y1="17" x2="596" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="612" y1="17" x2="612" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="628" y1="17" x2="628" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="644" y1="9" x2="644" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="660" y1="17" x2="660" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="676" y1="17" x2="676" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="692" y1="17" x2="692" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="708" y1="17" x2="708" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="724" y1="9" x2="724" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="740" y1="17" x2="740" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="756" y1="17" x2="756" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="772" y1="17" x2="772" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="788" y1="17" x2="788" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="804" y1="9" x2="804" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="820" y1="17" x2="820" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="836" y1="17" x2="836" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="852" y1="17" x2="852" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="868" y1="17" x2="868" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="884" y1="9" x2="884" y2="28" stroke="#63635D" stroke-width="1.6"/>
+  <line x1="900" y1="17" x2="900" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="916" y1="17" x2="916" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+  <line x1="932" y1="17" x2="932" y2="28" stroke="#63635D" stroke-width="1.2" opacity="0.8"/>
+</svg>
+  </div>
+</section>
+</body>
+</html>

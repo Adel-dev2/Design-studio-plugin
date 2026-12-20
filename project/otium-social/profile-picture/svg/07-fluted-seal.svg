@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="OTIUM Profile Icon — Fluted Architectural Seal">
+  <title>OTIUM — The Fluted Seal</title>
+  <defs>
+    <linearGradient id="fluteDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#272724"/>
+      <stop offset="22%" stop-color="#111110"/>
+      <stop offset="76%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#2B2B28"/>
+    </linearGradient>
+    <linearGradient id="fluteAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4A2114"/>
+      <stop offset="45%" stop-color="#1E0E0A"/>
+      <stop offset="100%" stop-color="#5E2817"/>
+    </linearGradient>
+    <radialGradient id="fluteVignette" cx="50%" cy="50%" r="54%">
+      <stop offset="62%" stop-color="#0A0A0A" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0.62"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="#0A0A0A"/>
+  <rect x="0" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="0" y1="0" x2="0" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="98.18" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="98.18" y1="0" x2="98.18" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="196.36" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="196.36" y1="0" x2="196.36" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="294.55" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="294.55" y1="0" x2="294.55" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="392.73" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="392.73" y1="0" x2="392.73" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="490.91" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="490.91" y1="0" x2="490.91" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="589.09" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="589.09" y1="0" x2="589.09" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="687.27" y="0" width="94.68" height="1080" fill="url(#fluteAccent)"/>
+  <line x1="687.27" y1="0" x2="687.27" y2="1080" stroke="#C4512F" stroke-width="2.4" opacity="0.55"/>
+  <rect x="785.45" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="785.45" y1="0" x2="785.45" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="883.64" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="883.64" y1="0" x2="883.64" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect x="981.82" y="0" width="94.68" height="1080" fill="url(#fluteDark)"/>
+  <line x1="981.82" y1="0" x2="981.82" y2="1080" stroke="#F2F1EE" stroke-width="1.6" opacity="0.16"/>
+  <rect width="1080" height="1080" fill="url(#fluteVignette)"/>
+  <circle cx="518" cy="560" r="160" fill="#0A0A0A" opacity="0.45"/>
+  <path fill="#0A0A0A" stroke="#0A0A0A" stroke-width="26" stroke-linejoin="round" d="M769.95 442.51 A278 278 0 1 1 635.49 308.05 L585.79 414.62 A160.41 160.41 0 1 0 663.38 492.21 Z"/>
+  <path fill="#0A0A0A" stroke="#0A0A0A" stroke-width="22" stroke-linejoin="round" d="M718.94 279.38 A278 278 0 0 1 793.18 391.55 L682.33 430.8 A160.41 160.41 0 0 0 639.5 366.08 Z"/>
+  <path fill="#F2F1EE" d="M769.95 442.51 A278 278 0 1 1 635.49 308.05 L585.79 414.62 A160.41 160.41 0 1 0 663.38 492.21 Z"/>
+  <path fill="#C4512F" d="M718.94 279.38 A278 278 0 0 1 793.18 391.55 L682.33 430.8 A160.41 160.41 0 0 0 639.5 366.08 Z"/>
+</svg>

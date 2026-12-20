@@ -1,0 +1,13 @@
+{
+  "name": "design-studio",
+  "displayName": "Design Studio",
+  "description": "Premium, anti-slop design agent: social posts, carousels, logos, backgrounds and UI. Builds HTML/CSS/SVG artboards, renders 2x PNG/PDF locally with headless Chrome, lints for AI-slop, and exports Figma-friendly SVG.",
+  "version": "1.0.0",
+  "author": "Design Studio",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design a 7-slide Instagram carousel (1080x1350) about why most startups fail at pricing. Editorial, no AI-slop.",
+    "Create a geometric SVG logo and one-page brand sheet for a ceramics studio called Kiln & Ash.",
+    "Design a premium landing page hero and pricing section for a private banking app, then render it."
+  ]
+}

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="OTIUM Profile Icon — Horological Dial">
+  <title>OTIUM — The Horological Dial</title>
+  <rect width="1080" height="1080" fill="#0A0A0A"/>
+  <circle cx="540" cy="540" r="492" fill="none" stroke="#F2F1EE" stroke-width="2" opacity="0.32"/>
+  <path d="M770.98 105.59 A492 492 0 0 1 974.41 309.02" fill="none" stroke="#C4512F" stroke-width="7.5" stroke-linecap="butt"/>
+  <line x1="540" y1="88" x2="540" y2="54" stroke="#F2F1EE" stroke-width="4.5" opacity="0.92"/>
+  <line x1="589.34" y1="70.59" x2="590.8" y2="56.66" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="638.13" y1="78.31" x2="641.05" y2="64.62" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="685.86" y1="91.1" x2="690.18" y2="77.79" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="731.98" y1="108.81" x2="737.67" y2="96.02" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="771" y1="139.9" x2="783" y2="119.11" stroke="#F2F1EE" stroke-width="3.2" opacity="0.92"/>
+  <line x1="817.43" y1="158.14" x2="825.66" y2="146.82" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="855.83" y1="189.24" x2="865.2" y2="178.83" stroke="#C4512F" stroke-width="5.5" opacity="1"/>
+  <line x1="890.76" y1="224.17" x2="901.17" y2="214.8" stroke="#C4512F" stroke-width="5.5" opacity="1"/>
+  <line x1="921.86" y1="262.57" x2="933.18" y2="254.34" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="940.1" y1="309" x2="960.89" y2="297" stroke="#F2F1EE" stroke-width="3.2" opacity="0.92"/>
+  <line x1="971.19" y1="348.02" x2="983.98" y2="342.33" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="988.9" y1="394.14" x2="1002.21" y2="389.82" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="1001.69" y1="441.87" x2="1015.38" y2="438.95" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="1009.41" y1="490.66" x2="1023.34" y2="489.2" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="992" y1="540" x2="1026" y2="540" stroke="#F2F1EE" stroke-width="4.5" opacity="0.92"/>
+  <line x1="1009.41" y1="589.34" x2="1023.34" y2="590.8" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="1001.69" y1="638.13" x2="1015.38" y2="641.05" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="988.9" y1="685.86" x2="1002.21" y2="690.18" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="971.19" y1="731.98" x2="983.98" y2="737.67" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="940.1" y1="771" x2="960.89" y2="783" stroke="#F2F1EE" stroke-width="3.2" opacity="0.92"/>
+  <line x1="921.86" y1="817.43" x2="933.18" y2="825.66" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="890.76" y1="855.83" x2="901.17" y2="865.2" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="855.83" y1="890.76" x2="865.2" y2="901.17" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="817.43" y1="921.86" x2="825.66" y2="933.18" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="771" y1="940.1" x2="783" y2="960.89" stroke="#F2F1EE" stroke-width="3.2" opacity="0.92"/>
+  <line x1="731.98" y1="971.19" x2="737.67" y2="983.98" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="685.86" y1="988.9" x2="690.18" y2="1002.21" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="638.13" y1="1001.69" x2="641.05" y2="1015.38" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="589.34" y1="1009.41" x2="590.8" y2="1023.34" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="540" y1="992" x2="540" y2="1026" stroke="#F2F1EE" stroke-width="4.5" opacity="0.92"/>
+  <line x1="490.66" y1="1009.41" x2="489.2" y2="1023.34" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="441.87" y1="1001.69" x2="438.95" y2="1015.38" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="394.14" y1="988.9" x2="389.82" y2="1002.21" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="348.02" y1="971.19" x2="342.33" y2="983.98" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="309" y1="940.1" x2="297" y2="960.89" stroke="#F2F1EE" stroke-width="3.2" opacity="0.92"/>
+  <line x1="262.57" y1="921.86" x2="254.34" y2="933.18" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="224.17" y1="890.76" x2="214.8" y2="901.17" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="189.24" y1="855.83" x2="178.83" y2="865.2" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="158.14" y1="817.43" x2="146.82" y2="825.66" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="139.9" y1="771" x2="119.11" y2="783" stroke="#F2F1EE" stroke-width="3.2" opacity="0.92"/>
+  <line x1="108.81" y1="731.98" x2="96.02" y2="737.67" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="91.1" y1="685.86" x2="77.79" y2="690.18" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="78.31" y1="638.13" x2="64.62" y2="641.05" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="70.59" y1="589.34" x2="56.66" y2="590.8" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="88" y1="540" x2="54" y2="540" stroke="#F2F1EE" stroke-width="4.5" opacity="0.92"/>
+  <line x1="70.59" y1="490.66" x2="56.66" y2="489.2" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="78.31" y1="441.87" x2="64.62" y2="438.95" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="91.1" y1="394.14" x2="77.79" y2="389.82" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="108.81" y1="348.02" x2="96.02" y2="342.33" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="139.9" y1="309" x2="119.11" y2="297" stroke="#F2F1EE" stroke-width="3.2" opacity="0.92"/>
+  <line x1="158.14" y1="262.57" x2="146.82" y2="254.34" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="189.24" y1="224.17" x2="178.83" y2="214.8" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="224.17" y1="189.24" x2="214.8" y2="178.83" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="262.57" y1="158.14" x2="254.34" y2="146.82" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="309" y1="139.9" x2="297" y2="119.11" stroke="#F2F1EE" stroke-width="3.2" opacity="0.92"/>
+  <line x1="348.02" y1="108.81" x2="342.33" y2="96.02" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="394.14" y1="91.1" x2="389.82" y2="77.79" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="441.87" y1="78.31" x2="438.95" y2="64.62" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <line x1="490.66" y1="70.59" x2="489.2" y2="56.66" stroke="#A8A69F" stroke-width="2" opacity="0.48"/>
+  <g font-family="Newsreader, Georgia, serif" font-size="44" fill="#F2F1EE" opacity="0.90" style="color:#F2F1EE;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;text-wrap:balance;" text-anchor="middle" dominant-baseline="central">
+    <text x="540" y="132">XII</text>
+    <text x="948" y="542">III</text>
+    <text x="540" y="950">VI</text>
+    <text x="132" y="542">IX</text>
+  </g>
+  <path fill="#F2F1EE" d="M741.51 452.57 A240 240 0 1 1 625.43 336.49 L582.52 428.49 A138.48 138.48 0 1 0 649.51 495.48 Z"/>
+  <path fill="#C4512F" d="M697.48 311.74 A240 240 0 0 1 761.57 408.57 L665.87 442.46 A138.48 138.48 0 0 0 628.89 386.59 Z"/>
+</svg>

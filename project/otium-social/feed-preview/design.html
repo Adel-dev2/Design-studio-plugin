@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OTIUM — 5 Distinct Concepts Feed Preview</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1400px; height: 1760px; background: #F2F1EE; color: #0A0A0A;
+  font-family: 'Newsreader', Georgia, serif; overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+.sheet { width: 1400px; height: 1760px; padding: 64px 72px 56px; display: flex; flex-direction: column; gap: 32px; }
+.header { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1.5px solid #C9C8C4; padding-bottom: 24px; }
+.header-left { display: flex; flex-direction: column; gap: 8px; }
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #63635D; }
+h1 { font-weight: 400; font-size: 46px; letter-spacing: -0.025em; line-height: 1.05; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+.cell { display: flex; flex-direction: column; gap: 8px; }
+.frame { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #0A0A0A; outline: 1px solid rgba(10,10,10,0.12); }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cell-meta {
+  display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #63635D; font-variant-numeric: tabular-nums;
+}
+.tag-accent { color: #C4512F; }
+.footer { display: flex; justify-content: space-between; align-items: center; border-top: 1.5px solid #C9C8C4; padding-top: 18px; font-size: 18px; font-style: italic; color: #63635D; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="header">
+    <div class="header-left">
+      <span class="kicker">OTIUM &mdash; Five Creative Reconstructions, One Identity</span>
+      <h1>Each post earns its own concept.</h1>
+    </div>
+    <svg width="124" height="34" viewBox="0 0 364 100" aria-label="OTIUM">
+      <path fill="#0A0A0A" d="M69.81 39.63 A34 34 0 1 1 53.37 23.19 L48.20 34.28 A21.76 21.76 0 1 0 58.72 44.80 Z"/>
+      <path fill="#C4512F" d="M63.44 19.51 A34 34 0 0 1 72.52 33.23 L60.98 37.32 A21.76 21.76 0 0 0 55.17 28.54 Z"/>
+      <g fill="none" stroke="#0A0A0A" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter">
+        <path d="M96 25.25 H150 M123 25.25 V88"/>
+        <path d="M171 20 V88"/>
+        <path d="M198 20 V60 C198 77 209 87.25 225 87.25 C241 87.25 252 77 252 60 V20"/>
+        <path d="M280 88 V25.5 L314 72 L348 25.5 V88"/>
+      </g>
+    </svg>
+  </header>
+  <main class="grid">
+    <div class="cell"><div class="frame"><img src="../post-01-otium-negotium/out/slide-01.png" alt="Post 01 Refracted Temple"></div><div class="cell-meta"><span>01 &mdash; Refracted Temple</span><span>Paper</span></div></div>
+    <div class="cell"><div class="frame"><img src="../post-02-custom-ai/out/slide-01.png" alt="Post 02 Roman Architectural Cutaway"></div><div class="cell-meta"><span>02 &mdash; Inside the Palazzo</span><span class="tag-accent">Ink</span></div></div>
+    <div class="cell"><div class="frame"><img src="../post-03-five-beliefs/out/slide-01.png" alt="Post 03 Symmetrical Monument Cover"></div><div class="cell-meta"><span>03 &mdash; Symmetrical Cover</span><span>Paper</span></div></div>
+
+    <div class="cell"><div class="frame"><img src="../post-04-how-we-work/out/slide-01.png" alt="Post 04 Method Monolith"></div><div class="cell-meta"><span>04 &mdash; Method Monolith</span><span class="tag-accent">Ink</span></div></div>
+    <div class="cell"><div class="frame"><img src="../post-05-work-that-drains/out/slide-04.png" alt="Post 05 One Bottleneck"></div><div class="cell-meta"><span>05 &mdash; One Bottleneck</span><span>Paper</span></div></div>
+    <div class="cell"><div class="frame"><img src="../post-03-five-beliefs/out/slide-03.png" alt="Post 03 Supersonic Elevation"></div><div class="cell-meta"><span>03 &mdash; Supersonic Film</span><span class="tag-accent">Ink</span></div></div>
+
+    <div class="cell"><div class="frame"><img src="../post-04-how-we-work/out/slide-03.png" alt="Post 04 Panoramic Arc"></div><div class="cell-meta"><span>04 &mdash; Panoramic Arc</span><span>Paper</span></div></div>
+    <div class="cell"><div class="frame"><img src="../post-02-custom-ai/out/slide-07.png" alt="Post 02 Annotated Column"></div><div class="cell-meta"><span>02 &mdash; Annotated Column</span><span class="tag-accent">Ink</span></div></div>
+    <div class="cell"><div class="frame"><img src="../post-02-custom-ai/out/slide-06.png" alt="Post 02 Fluted Summit"></div><div class="cell-meta"><span>02 &mdash; Fluted Summit</span><span>Paper</span></div></div>
+  </main>
+  <footer class="footer">
+    <span>5 Paper / 4 Ink checkerboard &mdash; one shared palette, five distinct visual mechanics.</span>
+    <span>OTIUM Visual Identity v1.1</span>
+  </footer>
+</div>
+</body>
+</html>
