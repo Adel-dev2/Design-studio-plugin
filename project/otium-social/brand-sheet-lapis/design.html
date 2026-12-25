@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OTIUM — Fig. 07: The Second Colour — Lapis</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root {
+  --bg: #F2F1EE;
+  --ink: #0A0A0A;
+  --graphite: #63635D;
+  --rule: #C9C8C4;
+  --accent: #C4512F;
+  --lapis-deep: #16283F;
+  --lapis: #2E4C73;
+  --steel: #7589A0;
+  --lapis-pale: #D6DCE4;
+  --chalk: #EBEDEE;
+  --radius: 0px;
+  --type-scale: 1;
+  --grain-opacity: 0.025;
+  --pad: 56px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1400px;
+  height: 1320px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Newsreader', Georgia, serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.artboard {
+  position: relative;
+  width: 1400px;
+  height: 1320px;
+  padding: 28px var(--pad) 44px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.artboard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top figure index */
+.fig-bar {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 13px;
+  color: var(--graphite);
+}
+
+/* Main header */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: -6px;
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+h1 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  font-size: calc(64px * var(--type-scale));
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.steps-tag {
+  font-size: 13px;
+  color: var(--graphite);
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-size: calc(21px * var(--type-scale));
+  line-height: 1.4;
+  color: var(--graphite);
+  text-wrap: pretty;
+}
+
+/* Section blocks */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-head {
+  font-size: 11px;
+  color: var(--graphite);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-head.strong {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+/* Core unchanged strip */
+.core-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.core-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.core-chip {
+  height: 52px;
+  border-radius: var(--radius);
+}
+
+.core-chip.bordered {
+  border: 1px solid var(--rule);
+}
+
+.core-name {
+  font-size: 11px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.core-hex {
+  font-size: 11px;
+  color: var(--graphite);
+  line-height: 1.2;
+}
+
+/* Lapis ramp */
+.lapis-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.lapis-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lapis-chip {
+  height: 204px;
+  border-radius: var(--radius);
+}
+
+.lapis-chip.bordered {
+  border: 1px solid var(--rule);
+}
+
+.lapis-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lapis-name {
+  font-size: calc(22px * var(--type-scale));
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.lapis-role {
+  font-size: 10px;
+  color: var(--graphite);
+  white-space: nowrap;
+}
+
+.lapis-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--graphite);
+}
+
+/* Bottom 3-column specimen & rules */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 368px 368px 1fr;
+  gap: 32px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+}
+
+/* Ground specimen */
+.ground-card {
+  background: var(--lapis-deep);
+  color: var(--bg);
+  padding: 26px 28px 30px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-label-right {
+  align-self: flex-end;
+  font-size: 11px;
+  color: #8EA0B5;
+}
+
+.ground-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bar-motif {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-motif span {
+  display: block;
+  height: 6px;
+}
+
+.ground-wordmark {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  font-size: calc(62px * var(--type-scale));
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  color: var(--bg);
+}
+
+.ground-tagline {
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: #9FB0C4;
+  letter-spacing: 0.13em;
+}
+
+/* Both accents specimen */
+.chart-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-card .card-label-right {
+  color: var(--graphite);
+}
+
+.chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 12px 0;
+}
+
+.chart-kicker {
+  font-size: 11px;
+  color: var(--graphite);
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 162px;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.bar-labels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--graphite);
+  letter-spacing: 0.1em;
+}
+
+.chart-caption {
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: calc(23px * var(--type-scale));
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.chart-caption .lapis-word {
+  color: var(--lapis);
+}
+
+/* Rules column */
+.rules-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rules-head {
+  font-size: 11px;
+  color: var(--graphite);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rule-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rule-title {
+  font-size: 11px;
+  color: var(--ink);
+  letter-spacing: 0.13em;
+}
+
+.rule-body {
+  font-size: calc(16px * var(--type-scale));
+  line-height: 1.44;
+  color: #363632;
+  text-wrap: pretty;
+}
+</style>
+</head>
+<body>
+<section class="artboard">
+  <div class="fig-bar mono">Fig. 07 &mdash; The Second Colour</div>
+
+  <header class="header">
+    <div class="title-row">
+      <h1>The second colour &mdash; Lapis</h1>
+      <span class="steps-tag mono">One hue, five steps</span>
+    </div>
+    <p class="subtitle">The cold side of the instrument. Stone, shadow and ink-blue &mdash; the furthest from Afternoon.</p>
+  </header>
+
+  <section class="section">
+    <div class="section-head mono">The core &mdash; unchanged</div>
+    <div class="core-grid">
+      <div class="core-swatch">
+        <div class="core-chip" style="background: var(--ink);"></div>
+        <div class="core-name mono">Ink</div>
+        <div class="core-hex mono">#0A0A0A</div>
+      </div>
+      <div class="core-swatch">
+        <div class="core-chip" style="background: var(--graphite);"></div>
+        <div class="core-name mono">Graphite</div>
+        <div class="core-hex mono">#63635D</div>
+      </div>
+      <div class="core-swatch">
+        <div class="core-chip" style="background: var(--accent);"></div>
+        <div class="core-name mono">Afternoon</div>
+        <div class="core-hex mono">#C4512F</div>
+      </div>
+      <div class="core-swatch">
+        <div class="core-chip" style="background: var(--rule);"></div>
+        <div class="core-name mono">Rule</div>
+        <div class="core-hex mono">#C9C8C4</div>
+      </div>
+      <div class="core-swatch">
+        <div class="core-chip bordered" style="background: var(--bg);"></div>
+        <div class="core-name mono">Paper</div>
+        <div class="core-hex mono">#F2F1EE</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head strong mono">The Lapis ramp</div>
+    <div class="lapis-grid">
+      <div class="lapis-card">
+        <div class="lapis-chip" style="background: var(--lapis-deep);"></div>
+        <div class="lapis-title-row">
+          <span class="lapis-name">Lapis Deep</span>
+          <span class="lapis-role mono">Ground</span>
+        </div>
+        <div class="lapis-meta mono">
+          <span>#16283F</span>
+          <span>13.19:1 on Paper &middot; text</span>
+        </div>
+      </div>
+
+      <div class="lapis-card">
+        <div class="lapis-chip" style="background: var(--lapis);"></div>
+        <div class="lapis-title-row">
+          <span class="lapis-name">Lapis</span>
+          <span class="lapis-role mono">Accent</span>
+        </div>
+        <div class="lapis-meta mono">
+          <span>#2E4C73</span>
+          <span>7.75:1 on Paper &middot; text</span>
+        </div>
+      </div>
+
+      <div class="lapis-card">
+        <div class="lapis-chip" style="background: var(--steel);"></div>
+        <div class="lapis-title-row">
+          <span class="lapis-name">Steel</span>
+          <span class="lapis-role mono">Data</span>
+        </div>
+        <div class="lapis-meta mono">
+          <span>#7589A0</span>
+          <span>3.18:1 on Paper &middot; fills &mdash; always labelled</span>
+        </div>
+      </div>
+
+      <div class="lapis-card">
+        <div class="lapis-chip bordered" style="background: var(--lapis-pale);"></div>
+        <div class="lapis-title-row">
+          <span class="lapis-name">Lapis Pale</span>
+          <span class="lapis-role mono">Wash</span>
+        </div>
+        <div class="lapis-meta mono">
+          <span>#D6DCE4</span>
+          <span>Ink on it 14.35:1 &middot; a ground for Ink</span>
+        </div>
+      </div>
+
+      <div class="lapis-card">
+        <div class="lapis-chip bordered" style="background: var(--chalk);"></div>
+        <div class="lapis-title-row">
+          <span class="lapis-name">Chalk</span>
+          <span class="lapis-role mono">Second Paper</span>
+        </div>
+        <div class="lapis-meta mono">
+          <span>#EBEDEE</span>
+          <span>Ink on it 16.86:1 &middot; a ground for Ink</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="ground-card">
+      <div class="card-label-right mono">Ground</div>
+      <div class="ground-bottom">
+        <div class="bar-motif" aria-hidden="true">
+          <span style="width: 84px; background: var(--bg);"></span>
+          <span style="width: 30px; background: var(--accent);"></span>
+          <span style="width: 56px; background: var(--lapis);"></span>
+        </div>
+        <div class="ground-wordmark">Otium</div>
+        <div class="ground-tagline mono">
+          Integrate intelligence &middot; Reclaim<br>
+          your time &middot; Elevate your work
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="card-label-right mono">Both accents</div>
+      <div class="chart-wrap">
+        <div class="chart-kicker mono">Hours a week, by step</div>
+        <div>
+          <div class="bars" role="img" aria-label="Hours a week by step: Intake, Triage, Draft, Review in Lapis and Steel; Back in Afternoon">
+            <div class="bar-col"><div class="bar-fill" style="height: 100%; background: var(--lapis);"></div></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 81%; background: var(--lapis);"></div></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 62%; background: var(--steel);"></div></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 41%; background: var(--steel);"></div></div>
+            <div class="bar-col"><div class="bar-fill" style="height: 23%; background: var(--accent);"></div></div>
+          </div>
+          <div class="bar-labels mono">
+            <span>Intake</span>
+            <span>Triage</span>
+            <span>Draft</span>
+            <span>Review</span>
+            <span>Back</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-caption">
+        The work in <span class="lapis-word">lapis</span>.<br>
+        The hour returned in Afternoon.
+      </div>
+    </div>
+
+    <div class="rules-col">
+      <div class="rules-head mono">The rules</div>
+      <div class="rules-list">
+        <div class="rule-item">
+          <div class="rule-title mono">Afternoon keeps its meaning</div>
+          <p class="rule-body">Lapis carries the work, the system, the data. Afternoon marks only the hour given back. One colour per meaning, never shared.</p>
+        </div>
+        <div class="rule-item">
+          <div class="rule-title mono">One accent per element</div>
+          <p class="rule-body">Lapis and Afternoon may sit in one layout, never in one element. No gradient, no blend, no shared shape.</p>
+        </div>
+        <div class="rule-item">
+          <div class="rule-title mono">Afternoon on Lapis Deep</div>
+          <p class="rule-body">3.24:1 &mdash; below 4.5. On this ground Afternoon is fills and large type only, as it already is on Ink.</p>
+        </div>
+        <div class="rule-item">
+          <div class="rule-title mono">Steel is never alone</div>
+          <p class="rule-body">3.18:1 on Paper. It reads as a fill, not as a mark. Every Steel element carries a written label.</p>
+        </div>
+        <div class="rule-item">
+          <div class="rule-title mono">Chalk replaces Paper, never joins it</div>
+          <p class="rule-body">Chalk is the cool paper for a whole surface. Against Paper it is 1.04:1 &mdash; invisible. The two never meet on one page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+</body>
+</html>

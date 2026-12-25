@@ -18,7 +18,8 @@ const input = path.resolve(args.input), out = path.resolve(args.out);
 let design = fs.readFileSync(input, 'utf8');
 const fontsCss = path.join(pluginRoot, 'assets', 'fonts', 'fonts.css');
 if (fs.existsSync(fontsCss) && !/fonts\.css/.test(design)) {
-  const link = `<link rel="stylesheet" href="${pathToFileURL(fontsCss).href}">`;
+  const relFonts = path.relative(path.dirname(out), fontsCss).replace(/\\/g, '/');
+  const link = `<link rel="stylesheet" href="${relFonts}">`;
   design = /<head[^>]*>/i.test(design) ? design.replace(/<head[^>]*>/i, (m) => m + link) : link + design;
 }
 const cfg = { w: Number(args.width), h: Number(args.height), safe: args['safe-zone'] || 'none', title: args.title || path.basename(input) };

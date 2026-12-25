@@ -13,6 +13,24 @@
 | `--accent` | Afternoon | `#C4512F` | 1% | **ONLY returned time:** lifted hour wedge, one ruler tick, one Broken Rule tick, one flute |
 | `--ink-muted` | Ink Muted | `#A8A69F` | — | Secondary text & mono labels on Ink (>7:1 WCAG contrast) |
 
+### Second Colour — Lapis (`Fig. 07`, "One hue, five steps")
+The cold side of the instrument. Stone, shadow and ink-blue — the furthest from Afternoon.
+
+| Token | Name | Hex | Role & Contrast |
+|---|---|---|---|
+| `--lapis-deep` | Lapis Deep | `#16283F` | Ground · `13.19:1` on Paper · text |
+| `--lapis` | Lapis | `#2E4C73` | Accent · `7.75:1` on Paper · text |
+| `--steel` | Steel | `#7589A0` | Data · `3.18:1` on Paper · fills — always labelled |
+| `--lapis-pale` | Lapis Pale | `#D6DCE4` | Wash · Ink on it `14.35:1` · a ground for Ink |
+| `--chalk` | Chalk | `#EBEDEE` | Second Paper · Ink on it `16.86:1` · a ground for Ink |
+
+**Lapis Rules:**
+- **Afternoon keeps its meaning:** Lapis carries the work, the system, the data. Afternoon marks only the hour given back. One colour per meaning, never shared.
+- **One accent per element:** Lapis and Afternoon may sit in one layout, never in one element. No gradient, no blend, no shared shape.
+- **Afternoon on Lapis Deep:** `3.24:1` — below 4.5. On this ground Afternoon is fills and large type only, as it already is on Ink.
+- **Steel is never alone:** `3.18:1` on Paper. It reads as a fill, not as a mark. Every Steel element carries a written label.
+- **Chalk replaces Paper, never joins it:** Chalk is the cool paper for a whole surface. Against Paper it is `1.04:1` — invisible. The two never meet on one page.
+
 ## Typography ("Newsreader argues. Mono measures.")
 - **Display / Statement / Body / Italic Captions:** `'Newsreader', serif` (self-hosted woff2: 400 normal, 400 italic, 600 normal)
   - Display headline: `76px–112px`, `letter-spacing: -0.03em` to `-0.04em`, `line-height: 0.96–1.06`, `text-wrap: balance`

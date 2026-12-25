@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Kinetic rotating black ring with orbiting detached red segment">
+  <defs>
+    <style>
+      .kinetic-group {
+        transform-origin: 540.0px 540.0px;
+        animation: spin-cw 6s linear infinite;
+      }
+      @keyframes spin-cw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#f2f1ee" />
+  <g class="kinetic-group">
+    <path d="M 797.230 420.816 A 283.500 283.500 0 1 1 659.364 282.853 L 608.208 393.059 A 162.000 162.000 0 1 0 686.989 471.895 Z" fill="#0a0a0a" />
+    <path d="M 739.729 254.028 A 275.012 275.012 0 0 1 819.712 377.073 L 702.949 414.000 A 152.550 152.550 0 0 0 658.583 345.747 Z" fill="#c4512f" />
+  </g>
+</svg>
